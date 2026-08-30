@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmagrid — Modular ISO Colour-Coded Drug Storage for Anaesthesia | Mediflux Medical Supplies</title>
+<meta name="description" content="Pharmagrid by Mediflux: durable, ISO-standard colour-coded 3D-printed bins that replace plastic dividers in anaesthetic trolleys. Fewer drug errors, faster restocking, better outcomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2B589C;
+  --navy-deep:#1B3A6B;
+  --teal:#47A0B1;
+  --teal-soft:#E4F1F4;
+  --ink:#142438;
+  --slate:#4A5A70;
+  --paper:#FFFFFF;
+  --mist:#F4F8FB;
+  --line:#DCE6EF;
+  /* ISO 26825 anaesthetic drug-class colours */
+  --iso-yellow:#F4C21F;   /* induction agents */
+  --iso-blue:#79C3E8;     /* opioids */
+  --iso-red:#E23B3B;      /* muscle relaxants */
+  --iso-orange:#EF8A32;   /* sedatives / tranquillisers */
+  --iso-green:#3D9B57;    /* anticholinergics */
+  --iso-violet:#8C6BB1;   /* vasopressors */
+  --iso-grey:#B9BEC4;     /* local anaesthetics */
+  --iso-salmon:#F3A08C;   /* anticoagulants / others */
+  --radius:14px;
+  --shadow:0 10px 30px rgba(20,36,56,.10);
+  --shadow-sm:0 4px 14px rgba(20,36,56,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:"Instrument Sans",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;letter-spacing:-.015em}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;
+}
+.eyebrow .chip{width:12px;height:12px;border-radius:3px;flex:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+
+/* ---------- Nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav-logo img{height:56px;width:auto}
+.nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--slate);font-weight:500;font-size:.95rem;
+}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.btn-primary{color:#fff}
+.nav-links a.btn-primary:hover{color:#fff}
+.btn{
+  display:inline-block;font-family:"Sora",sans-serif;font-weight:600;font-size:.95rem;
+  padding:.8rem 1.5rem;border-radius:10px;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;
+  cursor:pointer;border:none;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{box-shadow:0 8px 22px rgba(43,88,156,.35)}
+.btn-ghost{color:var(--navy);border:2px solid var(--line);background:#fff}
+.btn-ghost:hover{border-color:var(--teal)}
+@media(max-width:820px){.nav-links li:not(:last-child){display:none}}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 500px at 85% -10%, var(--teal-soft), transparent 60%),
+    linear-gradient(180deg,#FBFDFE 0%, var(--mist) 100%);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;
+  padding:4.5rem 0 4rem;
+}
+.pharmagrid-mark{margin:0 0 1.2rem}
+.pharmagrid-mark svg{height:52px;width:auto}
+.hero h1{font-size:clamp(2rem,4.2vw,3.05rem);font-weight:800;margin-bottom:1.1rem}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lede{font-size:1.15rem;color:var(--slate);max-width:34rem;margin-bottom:1.8rem}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.hero-note{font-size:.86rem;color:var(--slate)}
+.hero-note strong{color:var(--navy)}
+
+/* signature: interactive ISO drawer */
+.drawer{
+  background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:1.4rem;position:relative;
+}
+.drawer::before{ /* drawer handle */
+  content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:130px;height:9px;border-radius:8px 8px 0 0;background:var(--line);
+}
+.drawer-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
+.drawer-head .mono{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.bins{
+  display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:58px;gap:9px;
+}
+.bin{
+  border-radius:9px;position:relative;cursor:pointer;border:none;padding:0;
+  transition:transform .15s ease, box-shadow .15s ease;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.14), inset 0 2px 0 rgba(255,255,255,.35);
+}
+.bin:hover,.bin:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-sm), inset 0 -3px 0 rgba(0,0,0,.14)}
+.bin.w2{grid-column:span 2}
+.bin.h2{grid-row:span 2}
+.bin .vials{
+  position:absolute;inset:8px;display:flex;gap:4px;align-items:flex-end;justify-content:center;opacity:.85;
+}
+.bin .vials i{width:7px;background:rgba(255,255,255,.85);border-radius:3px 3px 1px 1px;height:70%;border:1px solid rgba(0,0,0,.08)}
+.drawer-caption{
+  margin-top:1rem;min-height:2.4rem;display:flex;align-items:center;gap:.7rem;
+  font-size:.9rem;color:var(--slate);
+}
+.drawer-caption .chip{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.1)}
+.drawer-caption strong{color:var(--ink)}
+
+/* ---------- section scaffolding ---------- */
+section{padding:5rem 0}
+.section-head{max-width:44rem;margin-bottom:3rem}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:.8rem}
+.section-head p{color:var(--slate);font-size:1.06rem}
+
+/* ---------- problem ---------- */
+.problem{background:var(--paper)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:stretch}
+.vs-card{
+  border-radius:var(--radius);padding:2rem;border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:1rem;
+}
+.vs-card h3{font-size:1.15rem}
+.vs-card ul{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.vs-card li{display:flex;gap:.7rem;align-items:flex-start;font-size:.98rem;color:var(--slate)}
+.vs-card li svg{flex:none;margin-top:.25rem}
+.vs-old{background:#FBF7F5}
+.vs-old .tag{color:#A44}
+.vs-new{background:var(--teal-soft);border-color:#C4E0E6}
+.vs-new .tag{color:var(--teal)}
+.vs-card .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.vs-card .price{font-family:"Sora",sans-serif;font-weight:700;font-size:1.6rem;color:var(--ink)}
+.vs-card .price span{font-size:.85rem;font-weight:500;color:var(--slate);font-family:"Instrument Sans",sans-serif}
+
+/* ---------- features ---------- */
+.features{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feature-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.fcard{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+  border-top:5px solid var(--fc, var(--teal));
+}
+.fcard .fbody{padding:1.7rem 1.7rem 1.9rem}
+.fcard h3{font-size:1.12rem;margin-bottom:.55rem}
+.fcard p{color:var(--slate);font-size:.98rem}
+.fcard img{width:100%;height:230px;object-fit:cover;border-bottom:1px solid var(--line)}
+.fcard .fk{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--slate);display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;
+}
+.fcard .fk::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--fc,var(--teal))}
+
+/* ---------- ISO legend ---------- */
+.iso .legend{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.5rem;
+}
+.iso-item{
+  border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:#fff;
+  display:flex;align-items:center;gap:.85rem;box-shadow:var(--shadow-sm);
+}
+.iso-item .sw{width:34px;height:34px;border-radius:8px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.iso-item b{display:block;font-size:.92rem}
+.iso-item small{color:var(--slate);font-size:.8rem}
+.iso .footnote{margin-top:1.4rem;font-size:.85rem;color:var(--slate)}
+
+/* ---------- gallery ---------- */
+.gallery{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm)}
+.shot img{width:100%;height:220px;object-fit:cover}
+.shot figcaption{padding:.8rem 1rem;font-size:.86rem;color:var(--slate)}
+.shot.wide{grid-column:span 2}
+.shot.wide img{height:260px}
+
+/* ---------- ROI ---------- */
+.roi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem}
+.roi-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.3rem;box-shadow:var(--shadow-sm);
+}
+.roi-card .ric{
+  width:44px;height:44px;border-radius:11px;background:var(--teal-soft);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;margin-bottom:1rem;
+}
+.roi-card h3{font-size:.98rem;margin-bottom:.4rem}
+.roi-card p{font-size:.86rem;color:var(--slate)}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:linear-gradient(135deg,var(--navy-deep) 0%, var(--navy) 55%, #2E6E86 100%);
+  color:#fff;
+}
+.cta-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.cta h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.9rem}
+.cta p{color:#D5E4F2;font-size:1.05rem;margin-bottom:1.6rem;max-width:32rem}
+.cta .btn-primary{background:#fff;color:var(--navy)}
+.cta-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.cta-strip i{height:44px;border-radius:8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+
+/* ---------- footer ---------- */
+footer{padding:3rem 0;background:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot img{height:64px}
+.foot p{font-size:.85rem;color:var(--slate)}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;padding:3rem 0}
+  .feature-cards{grid-template-columns:1fr}
+  .iso .legend{grid-template-columns:repeat(2,1fr)}
+  .roi-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-inner{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr 1fr}
+  .shot.wide{grid-column:span 2}
+}
+@media(max-width:600px){
+  .problem-grid{grid-template-columns:1fr}
+  .roi-grid{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .shot.wide{grid-column:span 1}
+  .bins{grid-auto-rows:46px}
+  section{padding:3.5rem 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="nav-logo" href="#top" aria-label="Mediflux Medical Supplies home">
+      <img src="assets/mediflux-logo.png" alt="Mediflux Medical Supplies logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">Why Pharmagrid</a></li>
+      <li><a href="#features">System</a></li>
+      <li><a href="#iso">ISO colours</a></li>
+      <li><a href="#roi">Hospital ROI</a></li>
+      <li><a class="btn btn-primary" href="#contact">Request a demo</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="chip" style="background:var(--iso-yellow)"></span><span class="chip" style="background:var(--iso-red)"></span><span class="chip" style="background:var(--iso-blue)"></span> Mediflux · Anaesthesia workflow</p>
+
+      <!-- Pharmagrid wordmark -->
+      <div class="pharmagrid-mark">
+        <img src="assets/pharmagrid-logo.png" alt="Pharmagrid logo" style="height:60px;width:auto">
+      </div>
+
+      <h1>Every vial in its place.<br>Every colour <em>by the standard.</em></h1>
+      <p class="lede">Pharmagrid is a modular drug storage system for anaesthetic trolleys: durable, ISO colour-coded 3D-printed bins that replace fragile plastic dividers — so the right drug is identified at a glance, and never runs out mid-case.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Request a demo</a>
+        <a class="btn btn-ghost" href="#features">See the system</a>
+      </div>
+      <p class="hero-note"><strong>Built for anaesthesia.</strong> Colour-coded to ISO drug-class standards · Kanban-inspired resupply · Reconfigurable in seconds</p>
+    </div>
+
+    <!-- Signature element: interactive drawer -->
+    <div class="drawer" aria-label="Interactive Pharmagrid drawer. Hover or focus a bin to see its ISO drug class.">
+      <div class="drawer-head">
+        <span class="mono">Anaesthetic trolley · Drawer 2</span>
+        <span class="mono">ISO colour-coded</span>
+      </div>
+      <div class="bins" id="bins"></div>
+      <p class="drawer-caption" id="binCaption">
+        <span class="chip" style="background:var(--iso-yellow)"></span>
+        <span><strong>Tap a bin.</strong> Each colour maps to an ISO anaesthetic drug class.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="chip" style="background:var(--iso-red)"></span> The problem</p>
+      <h2>Plastic dividers were never designed for drug safety</h2>
+      <p>The current state of the art in most anaesthetic trolleys is a set of loose plastic dividers. They're expensive, they break, and — critically — vials migrate underneath them into neighbouring compartments, setting up the exact vial-substitution errors they were meant to prevent.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="vs-card vs-old">
+        <span class="tag">Current state of the art</span>
+        <h3>Plastic divider sets</h3>
+        <p class="price">~$250 <span>per drawer</span></p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#A44" stroke-width="2" stroke-linecap="round"/></svg>Brittle — dividers crack and snap with routine handling</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#A44" stroke-width="2" stroke-linecap="round"/></svg>Vials slide <em>under</em> dividers into adjacent bins → drug errors</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#A44" stroke-width="2" stroke-linecap="round"/></svg>No colour standard — identification relies on reading labels</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#A44" stroke-width="2" stroke-linecap="round"/></svg>Fixed layouts that don't adapt between procedures</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-new">
+        <span class="tag">The Pharmagrid answer</span>
+        <h3>Modular 3D-printed bins</h3>
+        <p class="price">One system <span>— durable, standard, reconfigurable</span></p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4" stroke="#2E8C6A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Robust walls and closed bases — vials physically cannot migrate</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4" stroke="#2E8C6A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ISO-standard colour coding for at-a-glance identification</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4" stroke="#2E8C6A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Kanban-inspired stock rotation keeps critical drugs in supply</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4" stroke="#2E8C6A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lift any bin straight onto the trolley surface for immediate access</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="chip" style="background:var(--iso-blue)"></span> The system</p>
+      <h2>Four ways Pharmagrid changes the drawer</h2>
+      <p>A practical, evidence-based redesign of drug storage — built around how anaesthesia actually works.</p>
+    </div>
+    <div class="feature-cards">
+      <article class="fcard" style="--fc:var(--iso-yellow)">
+        <img src="assets/photo5.jpg" alt="Top-down view of a fully organised Pharmagrid drawer with colour-coded bins holding drug vials and ampoules">
+        <div class="fbody">
+          <p class="fk">Enhanced drug safety</p>
+          <h3>Colour-coded to ISO standards</h3>
+          <p>Bin colours align with the international colour standard for anaesthetic drug classes, so identification happens visually — before a label is ever read. Fewer look-alike errors, less risk of vial substitution.</p>
+        </div>
+      </article>
+      <article class="fcard" style="--fc:var(--iso-green)">
+        <img src="assets/photo3.jpg" alt="Stacked yellow Pharmagrid bins pre-filled with propofol vials, ready for Kanban-style rotation">
+        <div class="fbody">
+          <p class="fk">Inventory management</p>
+          <h3>Kanban-inspired resupply</h3>
+          <p>Bins are stocked and rotated Kanban-style: when a bin empties mid-case, a full one is already staged behind it. Critical drugs stay continuously available, and stock depletion during procedures becomes a non-event.</p>
+        </div>
+      </article>
+      <article class="fcard" style="--fc:var(--iso-violet)">
+        <img src="assets/photo4.jpg" alt="Close-up of durable colour-coded bins in an open anaesthetic trolley drawer, with a bin lifted for direct access">
+        <div class="fbody">
+          <p class="fk">Durability &amp; flexibility</p>
+          <h3>Built for repeated handling</h3>
+          <p>Robust 3D-printed bins stand up to daily clinical use. Any bin lifts out of the drawer and sits directly on the trolley surface — putting the drugs for the current phase of the case at hand height.</p>
+        </div>
+      </article>
+      <article class="fcard" style="--fc:var(--iso-orange)">
+        <img src="assets/photo1.jpg" alt="Open anaesthetic trolley drawer showing a customised Pharmagrid configuration of modular bins">
+        <div class="fbody">
+          <p class="fk">Customisable configuration</p>
+          <h3>Reconfigure for any list</h3>
+          <p>The modular grid rearranges in seconds to match different procedures, specialties, and clinical setups — paediatrics, cardiac, obstetrics — without tools, adhesives, or new hardware.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ISO LEGEND ============ -->
+<section class="iso" id="iso">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="chip" style="background:var(--iso-violet)"></span> The colour standard</p>
+      <h2>One glance. One drug class.</h2>
+      <p>Pharmagrid bins follow the internationally recognised colour convention for anaesthetic drug labelling, so the drawer speaks the same language as the syringe label.</p>
+    </div>
+    <div class="legend">
+      <div class="iso-item"><span class="sw" style="background:var(--iso-yellow)"></span><span><b>Induction agents</b><small>e.g. propofol, thiopental</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-blue)"></span><span><b>Opioids</b><small>e.g. fentanyl, morphine</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-red)"></span><span><b>Muscle relaxants</b><small>e.g. rocuronium, suxamethonium</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-orange)"></span><span><b>Sedatives</b><small>e.g. midazolam</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-green)"></span><span><b>Anticholinergics</b><small>e.g. atropine, glycopyrrolate</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-violet)"></span><span><b>Vasopressors</b><small>e.g. metaraminol, ephedrine</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-grey)"></span><span><b>Local anaesthetics</b><small>e.g. lidocaine, bupivacaine</small></span></div>
+      <div class="iso-item"><span class="sw" style="background:var(--iso-salmon)"></span><span><b>Other agents</b><small>configurable to your formulary</small></span></div>
+    </div>
+    <p class="footnote">Colour assignments are configurable to your hospital's formulary and local labelling policy.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="chip" style="background:var(--iso-green)"></span> In the field</p>
+      <h2>Pharmagrid in working drawers</h2>
+    </div>
+    <div class="shots">
+      <figure class="shot wide">
+        <img src="assets/photo5.jpg" alt="Complete Pharmagrid drawer layout, top-down, with every drug class in its ISO colour-coded bin">
+        <figcaption>A full drawer, organised by drug class — readable at a glance.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/photo2.jpg" alt="Two yellow Pharmagrid bins filled with propofol vials">
+        <figcaption>Induction-agent bins, stocked and staged.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/photo1.jpg" alt="Open anaesthetic trolley drawer fitted with the Pharmagrid system">
+        <figcaption>Drop-in fit for standard anaesthetic trolleys.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/photo4.jpg" alt="Angled view of colour-coded bins with vials and ampoules in the drawer">
+        <figcaption>Bins lift out for immediate trolley-top access.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/photo3.jpg" alt="Stackable yellow bins holding glass drug vials">
+        <figcaption>Stackable, durable, made for glass vials.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROI ============ -->
+<section id="roi">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="chip" style="background:var(--iso-orange)"></span> For hospitals</p>
+      <h2>The case for procurement</h2>
+      <p>Pharmagrid pays for itself in avoided waste, recovered nursing time, and reduced clinical risk.</p>
+    </div>
+    <div class="roi-grid">
+      <div class="roi-card">
+        <div class="ric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4H8z"/><path d="M8 7l-1.5 13a1 1 0 001 1h9a1 1 0 001-1L16 7"/></svg></div>
+        <h3>Less drug wastage</h3>
+        <p>Protective bins mean fewer broken glass vials — and fewer doses discarded before they're ever drawn up.</p>
+      </div>
+      <div class="roi-card">
+        <div class="ric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Faster restocking</h3>
+        <p>Kanban bins are swapped, not repacked. Nursing time spent restocking drawers drops measurably.</p>
+      </div>
+      <div class="roi-card">
+        <div class="ric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 019-4 5.2 5.2 0 019 4c-2 4.5-9 9-9 9z"/></svg></div>
+        <h3>Happier anaesthesiologists</h3>
+        <p>A consistent, legible drawer in every theatre improves clinician satisfaction and reduces cognitive load.</p>
+      </div>
+      <div class="roi-card">
+        <div class="ric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Lower litigation risk</h3>
+        <p>Reducing vial-substitution errors reduces exposure to malpractice claims arising from drug error.</p>
+      </div>
+      <div class="roi-card">
+        <div class="ric"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg></div>
+        <h3>Better value than dividers</h3>
+        <p>Replaces ~$250-per-drawer plastic divider sets that break easily and fail to stop vial migration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="wrap cta-inner">
+    <div>
+      <p class="eyebrow" style="color:#9FD3DE"><span class="chip" style="background:var(--iso-yellow)"></span> Get started</p>
+      <h2>See Pharmagrid in your own trolley</h2>
+      <p>Book a demonstration or request a quote for your department. We'll configure a drawer to your formulary and show your team the difference in one session.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="mailto:hello@mediflux.example?subject=Pharmagrid%20demo%20request">Request a demo</a>
+        <a class="btn btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="mailto:hello@mediflux.example?subject=Pharmagrid%20quote%20request">Request a quote</a>
+      </div>
+    </div>
+    <div class="cta-strip" aria-hidden="true">
+      <i style="background:var(--iso-yellow)"></i><i style="background:var(--iso-blue)"></i><i style="background:var(--iso-red)"></i><i style="background:var(--iso-orange)"></i><i style="background:var(--iso-green)"></i><i style="background:var(--iso-violet)"></i><i style="background:var(--iso-grey)"></i><i style="background:var(--iso-salmon)"></i>
+      <i style="background:var(--iso-green)"></i><i style="background:var(--iso-yellow)"></i><i style="background:var(--iso-violet)"></i><i style="background:var(--iso-blue)"></i><i style="background:var(--iso-salmon)"></i><i style="background:var(--iso-red)"></i><i style="background:var(--iso-orange)"></i><i style="background:var(--iso-grey)"></i>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/mediflux-logo.png" alt="Mediflux Medical Supplies">
+    <p>Pharmagrid™ is a product of Mediflux Medical Supplies.<br>© 2026 Mediflux. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Signature interactive drawer: ISO-coded bins with hover/tap captions
+(function(){
+  const classes = {
+    yellow:{c:'var(--iso-yellow)', name:'Induction agents', eg:'propofol, thiopental'},
+    blue:  {c:'var(--iso-blue)',   name:'Opioids', eg:'fentanyl, morphine'},
+    red:   {c:'var(--iso-red)',    name:'Muscle relaxants', eg:'rocuronium, suxamethonium'},
+    orange:{c:'var(--iso-orange)', name:'Sedatives', eg:'midazolam'},
+    green: {c:'var(--iso-green)',  name:'Anticholinergics', eg:'atropine, glycopyrrolate'},
+    violet:{c:'var(--iso-violet)', name:'Vasopressors', eg:'metaraminol, ephedrine'},
+    grey:  {c:'var(--iso-grey)',   name:'Local anaesthetics', eg:'lidocaine, bupivacaine'},
+    salmon:{c:'var(--iso-salmon)', name:'Other agents', eg:'configurable to formulary'}
+  };
+  // drawer layout: [class, colSpan, rowSpan, vialCount]
+  const layout = [
+    ['yellow',2,2,5],['blue',1,1,3],['blue',1,1,3],['red',2,1,4],
+    ['violet',1,1,2],['green',1,1,3],['red',2,1,4],
+    ['orange',2,1,4],['grey',1,1,2],['salmon',1,1,2],['green',1,1,3],['violet',1,1,2],
+    ['yellow',2,1,5],['grey',2,1,3],['blue',1,1,3],['orange',1,1,2]
+  ];
+  const binsEl = document.getElementById('bins');
+  const cap = document.getElementById('binCaption');
+  layout.forEach(([k,w,h,v])=>{
+    const d = classes[k];
+    const b = document.createElement('button');
+    b.className = 'bin' + (w===2?' w2':'') + (h===2?' h2':'');
+    b.style.background = d.c;
+    b.setAttribute('aria-label', d.name + ' bin — e.g. ' + d.eg);
+    const vials = document.createElement('span');
+    vials.className = 'vials';
+    for(let i=0;i<v;i++){ vials.appendChild(document.createElement('i')); }
+    b.appendChild(vials);
+    const show = ()=>{
+      cap.innerHTML = '<span class="chip" style="background:'+d.c+'"></span><span><strong>'+d.name+'</strong> — e.g. '+d.eg+'</span>';
+    };
+    b.addEventListener('mouseenter', show);
+    b.addEventListener('focus', show);
+    b.addEventListener('click', show);
+    binsEl.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
